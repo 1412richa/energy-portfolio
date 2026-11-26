@@ -1,0 +1,4 @@
+# Development: everything in requirements.txt plus tests and the VS Code Interactive Window
+-r requirements.txt
+pytest==9.2.0
+ipykernel==7.4.0

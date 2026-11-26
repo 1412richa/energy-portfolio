@@ -124,11 +124,14 @@ included here as a submodule.
 
 ## Reproduce
 
-From the repository root (the requirements file installs this project as a package):
+Create a virtual environment, then install from this folder (`01-price-forecasting/`);
+the requirements file also installs this project as a package:
 
 ```
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+cd 01-price-forecasting
+pip install -r requirements.txt       # pipeline and models
+pip install -r requirements-dev.txt   # optional: adds pytest and ipykernel
 # ENTSOE_API_KEY in .env (repository root)
 ```
 

@@ -31,9 +31,12 @@ Modelling customer switching behaviour under tariff changes; constraint-based ta
 
 ---
 **Setup**
+
+Each project has its own requirements. From the repository root:
 ```
 python -m venv .venv
-.venv/Scripts/activate
-pip install -r requirements.txt
+.venv/Scripts/activate              # macOS/Linux: source .venv/bin/activate
+cd 01-price-forecasting
+pip install -r requirements.txt     # or requirements-dev.txt for tests and notebooks
 ```
-> Add ENTSOE_API_KEY=your_key to a .env file
+> Add ENTSOE_API_KEY=your_key to a .env file in the repository root
