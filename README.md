@@ -39,4 +39,12 @@ python -m venv .venv
 cd 01-price-forecasting
 pip install -r requirements.txt     # or requirements-dev.txt for tests and notebooks
 ```
+
+Each project has its own virtual environment and requirements. For example:
+```
+cd 01-price-forecasting
+python -m venv .venv
+.venv\Scripts\activate              # Git Bash: source .venv/Scripts/activate · macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt     # or requirements-dev.txt for tests and notebooks
+```
 > Add ENTSOE_API_KEY=your_key to a .env file in the repository root
