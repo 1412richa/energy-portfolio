@@ -30,6 +30,14 @@ Modelling customer switching behaviour under tariff changes; constraint-based ta
 **Stack**: Python (pandas, scikit-learn, LightGBM); Streamlit planned.
 
 ---
+**License**
+
+- **Code**: MIT, see [LICENSE](LICENSE).
+- **Figures, reports and dashboard content**: All rights reserved
+- **Third-party data**: not covered by either licence; it remains under its providers' terms.
+  See each project's *Data sources and licences* section.
+
+---
 **Setup**
 
 Each project has its own requirements. From the repository root:
