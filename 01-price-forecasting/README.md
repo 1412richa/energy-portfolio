@@ -137,7 +137,7 @@ pip install -r requirements-dev.txt   # optional: adds pytest and ipykernel
 
 Run in order: `fetch_prices.py`, `fetch_fundamentals.py`, `fetch_weather.py`,
 `fetch_fuels.py`, `build_base.py`, `validate_base.py`, `build_features.py`,
-`run_baselines.py`, `LEAR.py`, `lightgbm_model.py`, `error_analysis.py`, `test_report.py`.
+`run_baselines.py`, `LEAR.py`, `lightgbm_model.py`, `error_analysis.py`, `report_test_year.py`.
 
 - **Gas prices:** Yahoo Finance no longer serves the full `TTF=F` history, so
   `data/raw/fuels/ttf.csv` must be restored from a backup; `fetch_fuels.py` stops with
