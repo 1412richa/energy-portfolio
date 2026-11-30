@@ -35,7 +35,7 @@ earlier figures in their git history. Rewriting history is deferred until the re
 | 19.11.2026 | EPEX SPOT market data team | DE-LU day-ahead prices: model training and evaluation; displaying actual prices next to forecasts | Awaiting reply |
 | 19.11.2026 | ENTSO-E Transparency Platform | Wind/solar day-ahead forecasts (14.1.d) and day-ahead prices (12.1.d): model training and evaluation, publishing own forecasts and aggregate errors; whom to contact for the data owners | Replied: contact the member TSOs directly (see below) |
 | 21.11.2026 | German TSOs (50Hertz, Amprion, TenneT, TransnetBW), via the netztransparenz.de contact form, recipient "an alle Übertragungsnetzbetreiber"; in German | Wind/solar day-ahead forecasts (14.1.d) as model inputs only, publishing own forecasts and aggregate errors; attribution | Awaiting reply |
-| 21.11.2026 | Creos Luxembourg (Luxembourg TSO, part of the DE-LU zone); in English | Same request as to the German TSOs: wind/solar day-ahead forecasts (14.1.d) as model inputs only; attribution | Awaiting reply |
+| 21.11.2026 | Creos Luxembourg (Luxembourg TSO, part of the DE-LU zone); in English | Same request as to the German TSOs: wind/solar day-ahead forecasts (14.1.d) as model inputs only; attribution | Replied: personal analysis permitted (see below) |
 
 Follow up around 03.12-10.12.2026 if there is no reply. Record replies and resulting decisions
 (restoring price charts, history rewrite, attribution wording) below.
@@ -52,3 +52,11 @@ Day-ahead prices remain with EPEX SPOT (request of 19.11.2026, awaiting reply).
 **21.11.2026:** request sent to the four German TSOs jointly via netztransparenz.de, which covers
 the German TSOs only. The same request was sent separately to Creos Luxembourg (also part of the
 DE-LU zone, small share), so all TSOs of the bidding zone have now been contacted.
+
+**Creos Luxembourg (reply received by 30.11.2026):** datasets that the user's Transparency Platform
+account is permitted to download may be used for personal analysis. The published data is
+unvalidated and may have quality limitations. Creos does not supply the data through any other
+channel. The reply does not explicitly address publishing own forecasts and error metrics,
+redistributing the series, or attribution; it applies to Creos only, not to the German TSOs.
+
+Decision: keep using the series as model inputs; continue not to publish them.
