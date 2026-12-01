@@ -24,13 +24,18 @@ def test_rmae_is_model_mae_over_naive_mae():
     pred = pd.Series([11.0, 19.0])      # MAE 1
     naive = pd.Series([12.0, 18.0])     # MAE 2
     assert metrics(y, pred, naive)["rMAE"] == pytest.approx(0.5)
+    assert metrics(y, naive, naive)["rMAE"] == pytest.approx(1.0)
 
 # Test that sign_skill returns NaN for recall and precision when there are no negative hours
 def test_sign_skill_recall_and_precision():
     s = sign_skill(pd.Series([-5.0, -3.0, -1.0, 4.0, 6.0]),
                    pd.Series([-2.0, 1.0, 1.0, -1.0, 5.0]))
+    t = sign_skill(pd.Series([5.0, 3.0]),
+                    pd.Series([1.0, 2.0]))
     assert s["neg_recall"] == pytest.approx(1 / 3)
     assert s["neg_precision"] == pytest.approx(1 / 2)
+    assert np.isnan(t["neg_recall"])
+    assert np.isnan(t["neg_precision"])
 
 # Test that lago_naive uses the last week's price for Monday, Saturday, and Sunday    
 def test_lago_naive_uses_last_week_on_mon_sat_sun():
