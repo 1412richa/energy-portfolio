@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from price_forecasting.paths import find_project_root
+from price_forecasting.timeutils import long_gap_mask
 
 load_dotenv()
 client = EntsoePandasClient(api_key=os.getenv("ENTSOE_API_KEY"))
@@ -91,12 +92,6 @@ df = load.reindex(hours).join(ws_fc.reindex(hours))
 # Handle gaps: interpolate short ones, flag long ones
 # Load forecasts for 22 February and 24 March 2022 are missing from ENTSO-E (confirmed by re-download)
 fc_cols = ["load_fc_mw", "solar_fc_mw", "wind_on_fc_mw", "wind_off_fc_mw"]
-
-def long_gap_mask(s, max_len=3):
-    """True for missing values that belong to a gap longer than max_len hours."""
-    gap = s.isna()
-    run_length = gap.groupby((~gap).cumsum()).transform("sum")
-    return gap & (run_length > max_len)
 
 long_gaps = pd.DataFrame({c: long_gap_mask(df[c]) for c in fc_cols})
 short_gaps = df[fc_cols].isna() & ~long_gaps

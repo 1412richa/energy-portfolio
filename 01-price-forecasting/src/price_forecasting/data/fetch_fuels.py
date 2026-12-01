@@ -8,6 +8,7 @@ import requests
 import yfinance as yf
 
 from price_forecasting.paths import find_project_root
+from price_forecasting.timeutils import known_by_noon_d1
 
 PROJECT = find_project_root()
 RAW = PROJECT / "data" / "raw" / "fuels"
@@ -90,17 +91,6 @@ def fetch_eua_year(year, retries=3):
     price = pd.to_numeric(x[price_col], errors="coerce")
     return price.groupby(pd.to_datetime(x["Date"])).mean().dropna()
 
-
-def known_by_noon_d1(s):
-    """For each delivery day D: the last value dated on or before D-2, and its age in days."""
-    s = s.dropna().sort_index()
-    s = s[~s.index.duplicated(keep="last")]
-    days = pd.date_range(FIRST_DELIVERY, LAST_DELIVERY, freq="D")
-    cutoff = days - pd.Timedelta(days=LAG_DAYS)
-    value = s.asof(cutoff).to_numpy()
-    price_date = pd.DatetimeIndex(pd.Series(s.index, index=s.index).asof(cutoff))
-    return pd.DataFrame({"value": value, "age_d": (days - price_date).days}, index=days)
-
 # %%
 # Download
 raw = {name: fetch_ticker(name, t) for name, t in TICKERS.items()}
@@ -113,7 +103,7 @@ raw["coal_eur"] = raw["coal"] / raw["eurusd"].asof(raw["coal"].index).to_numpy()
 # Align to delivery days
 fuels = pd.DataFrame(index=pd.date_range(FIRST_DELIVERY, LAST_DELIVERY, freq="D"))
 for col, src in [("ttf_eur_mwh", "ttf"), ("eua_eur_t", "eua"), ("coal_eur_t", "coal_eur")]:
-    lagged = known_by_noon_d1(raw[src])
+    lagged = known_by_noon_d1(raw[src], fuels.index, lag_days=LAG_DAYS)
     prefix = col.split("_")[0]
     fuels[col] = lagged["value"]
     fuels[f"{prefix}_age_d"] = lagged["age_d"]
