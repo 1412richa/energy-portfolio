@@ -9,7 +9,6 @@ from entsoe import EntsoePandasClient
 from entsoe.exceptions import NoMatchingDataError
 
 import matplotlib.pyplot as plt
-import numpy as np
 
 from price_forecasting.paths import find_project_root
 from price_forecasting.timeutils import long_gap_mask
