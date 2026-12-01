@@ -19,7 +19,6 @@ wall = df.index.tz_convert("Europe/Berlin").tz_localize(None)   # German wall-cl
 date = wall.normalize()                                          # German delivery date
 
 # %%
-# Price by wall-clock time; the repeated hour in October is averaged, and the hour
 # skipped in March is the mean of its neighbours so later lags have a value
 
 for k in [1, 2, 3, 7]:
