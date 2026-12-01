@@ -19,8 +19,7 @@ wall = df.index.tz_convert("Europe/Berlin").tz_localize(None)   # German wall-cl
 date = wall.normalize()                                          # German delivery date
 
 # %%
-# skipped in March is the mean of its neighbours so later lags have a value
-
+# Price lags at the same German wall-clock hour
 for k in [1, 2, 3, 7]:
     df[f"price_lag_d{k}"] = same_hour_lag(df[P], days=k)
 
