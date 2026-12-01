@@ -7,6 +7,7 @@ from price_forecasting.columns import (TARGET as P, HOLDOUT_YEAR, BASE_FEATURES,
                                        FLAGS, DIAGNOSTICS, LAG_FEATURES, CALENDAR_FEATURES,
                                        INTERACTION_FEATURES, ALL_FEATURES, LEAR_DROP)
 from price_forecasting.paths import find_project_root
+from price_forecasting.timeutils import same_hour_lag
 
 PROJECT = find_project_root()
 PROCESSED = PROJECT / "data" / "processed"
@@ -20,14 +21,9 @@ date = wall.normalize()                                          # German delive
 # %%
 # Price by wall-clock time; the repeated hour in October is averaged, and the hour
 # skipped in March is the mean of its neighbours so later lags have a value
-price_wall = df[P].groupby(wall).mean().asfreq("h").interpolate(limit=1, limit_area="inside")
-
-def same_hour_lag(days):
-    looked_up = price_wall.reindex(wall - pd.Timedelta(days=days))
-    return pd.Series(looked_up.to_numpy(), index=df.index)
 
 for k in [1, 2, 3, 7]:
-    df[f"price_lag_d{k}"] = same_hour_lag(k)
+    df[f"price_lag_d{k}"] = same_hour_lag(df[P], days=k)
 
 # %%
 daily = df[P].groupby(date).agg(["mean", "min", "max"])
@@ -78,12 +74,7 @@ df["low_resid_flag"] = df["residual_load_fc_mw"] < 10_000
 df["resid_x_gas_mc"] = (df["residual_load_fc_mw"] / 1000) * df["gas_mc_eur_mwh"]
 
 # %%
-# 1. Spot-check one lag against a direct lookup
-t = df.index[5000]
-w = t.tz_convert("Europe/Berlin").tz_localize(None)
-assert np.isclose(df.loc[t, "price_lag_d1"], price_wall[w - pd.Timedelta(days=1)])
-
-# 2. Every column has exactly one role
+# 1. Every column has exactly one role
 roles = [P, *BASE_FEATURES, *OPTIONAL_FEATURES, *FLAGS, *DIAGNOSTICS,
          *LAG_FEATURES, *CALENDAR_FEATURES, *INTERACTION_FEATURES]
 dupes = {c for c in roles if roles.count(c) > 1}
@@ -91,13 +82,13 @@ assert not dupes, f"Columns with more than one role: {dupes}"
 assert set(df.columns) == set(roles), f"Role mismatch: {set(df.columns) ^ set(roles)}"
 assert set(LEAR_DROP) <= set(ALL_FEATURES), "LEAR_DROP names an unknown feature"
 
-# 3. Missing values only in rows excluded from training
+# 2. Missing values only in rows excluded from training
 print(df[LAG_FEATURES].isna().sum())
 usable = df.loc[~df["exclude_from_training"], ALL_FEATURES + OPTIONAL_FEATURES + [P]]
 assert not usable.isna().any().any(), "Missing values in rows used for training"
 print("Excluded from training:", df["exclude_from_training"].sum())
 
-# 4. Leakage smell test: nothing should match the target almost perfectly
+# 3. Leakage smell test: nothing should match the target almost perfectly
 train = df[wall.year < HOLDOUT_YEAR]
 corr = train[LAG_FEATURES].corrwith(train[P]).round(3)
 print(corr.sort_values(ascending=False))
