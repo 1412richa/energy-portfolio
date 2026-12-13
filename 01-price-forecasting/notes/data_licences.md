@@ -32,7 +32,7 @@ earlier figures in their git history. Rewriting history is deferred until the re
 
 | Date sent | To | About | Status |
 |---|---|---|---|
-| 19.11.2026 | EPEX SPOT market data team | DE-LU day-ahead prices: model training and evaluation; displaying actual prices next to forecasts | Awaiting reply |
+| 19.11.2026 | EPEX SPOT market data team | DE-LU day-ahead prices: model training and evaluation; displaying actual prices next to forecasts | Replied: public use, raw or derived, needs an agreement, which is not available to private persons (see below) |
 | 19.11.2026 | ENTSO-E Transparency Platform | Wind/solar day-ahead forecasts (14.1.d) and day-ahead prices (12.1.d): model training and evaluation, publishing own forecasts and aggregate errors; whom to contact for the data owners | Replied: contact the member TSOs directly (see below) |
 | 21.11.2026 | German TSOs (50Hertz, Amprion, TenneT, TransnetBW), via the netztransparenz.de contact form, recipient "an alle Übertragungsnetzbetreiber"; in German | Wind/solar day-ahead forecasts (14.1.d) as model inputs only, publishing own forecasts and aggregate errors; attribution | Awaiting reply |
 | 21.11.2026 | Creos Luxembourg (Luxembourg TSO, part of the DE-LU zone); in English | Same request as to the German TSOs: wind/solar day-ahead forecasts (14.1.d) as model inputs only; attribution | Replied: personal analysis permitted (see below) |
@@ -60,3 +60,10 @@ channel. The reply does not explicitly address publishing own forecasts and erro
 redistributing the series, or attribution; it applies to Creos only, not to the German TSOs.
 
 Decision: keep using the series as model inputs; continue not to publish them.
+
+**EPEX SPOT (reply received on 04.12.2026):** prices shown on the ENTSO-E platform are for internal use only. Displaying or sharing the data publicly, raw or derived, requires a specific agreement, and EPEX SPOT does not enter into agreements with private parties.
+
+The reply does not address model training and evaluation, which the request asked about
+explicitly (the General Conditions' machine-learning clause above).
+
+Open points: whether internal use includes training and evaluating a model; whether "derived" covers own forecasts and aggregate error metrics, and whether day-ahead prices from SMARD (Bundesnetzagentur, CC BY 4.0, sourced from ENTSO-E) can be used instead. Decision pending.
