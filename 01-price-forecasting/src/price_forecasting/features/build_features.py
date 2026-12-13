@@ -6,7 +6,7 @@ from price_forecasting.columns import (TARGET as P, HOLDOUT_YEAR, BASE_FEATURES,
                                        FLAGS, DIAGNOSTICS, LAG_FEATURES, CALENDAR_FEATURES,
                                        INTERACTION_FEATURES, ALL_FEATURES, LEAR_DROP)
 from price_forecasting.paths import find_project_root
-from price_forecasting.timeutils import same_hour_lag
+from price_forecasting.features.price_features import add_price_features
 
 PROJECT = find_project_root()
 PROCESSED = PROJECT / "data" / "processed"
@@ -18,22 +18,7 @@ wall = df.index.tz_convert("Europe/Berlin").tz_localize(None)   # German wall-cl
 date = wall.normalize()                                          # German delivery date
 
 # %%
-# Price lags at the same German wall-clock hour
-for k in [1, 2, 3, 7]:
-    df[f"price_lag_d{k}"] = same_hour_lag(df[P], days=k)
-
-# %%
-daily = df[P].groupby(date).agg(["mean", "min", "max"])
-
-prev_day = date - pd.Timedelta(days=1)
-for stat in ["mean", "min", "max"]:
-    df[f"price_d1_{stat}"] = daily[stat].reindex(prev_day).to_numpy()
-
-# Rolling averages of daily mean prices, ending on D−1
-daily_mean = daily["mean"].asfreq("D")
-for window in [7, 30]:
-    rolled = daily_mean.rolling(window, min_periods=int(window * 0.8)).mean()
-    df[f"price_roll{window}d"] = rolled.reindex(prev_day).to_numpy()
+df = add_price_features(df)
 
 # The start of the data has no price history yet
 df["exclude_from_training"] = df["exclude_from_training"] | df[LAG_FEATURES].isna().any(axis=1)
