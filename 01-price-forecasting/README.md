@@ -1,4 +1,5 @@
 # Day-Ahead Price Forecasting - Germany (DE-LU)
+![tests](https://github.com/1412richa/energy-portfolio/actions/workflows/tests.yml/badge.svg)
 
 Forecasting hourly German day-ahead electricity prices from information available
 at auction gate closure (noon, D-1), comparing a statistical benchmark (LEAR)
