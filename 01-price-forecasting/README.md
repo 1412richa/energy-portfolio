@@ -93,6 +93,18 @@ negative-price recall and precision, reported for all hours and for negative-pri
 low-residual-load and evening-peak hours. MAPE is not used, since it is undefined
 or misleading for prices near or below zero.
 
+## Tests
+
+`pytest` (from `01-price-forecasting/`, with `requirements-dev.txt` installed); runs on
+made-up data in about 2 seconds, so no downloads are needed.
+
+- **Evaluation:** metric definitions (bias sign, rMAE, negative-price recall and precision,
+  missing forecasts), the naive benchmark's weekday rule, splits on German year boundaries.
+- **Time handling:** price lags across both clock changes, fuel prices known at noon D-1,
+  detection of long gaps in forecasts.
+- **Leakage:** changing all prices from delivery day D onwards leaves every price feature
+  up to D unchanged.
+
 ## Findings
 
 1. **Stable performance:** rMAE 0.43 -> 0.42 (LightGBM) and 0.47 -> 0.45 (LEAR)
